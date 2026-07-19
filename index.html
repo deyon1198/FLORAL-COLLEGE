@@ -5,157 +5,191 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FLORAL COLLEGE OKORO-IDIROKO</title>
 <style>
-  body {font-family: Arial; margin:0; background:#f0f8f0;}
-  header {background:green; color:white; padding:20px; text-align:center;}
-  .logo {font-size:40px; font-weight:bold; background:white; color:green; width:80px; height:80px; line-height:80px; border-radius:50%; margin:0 auto 10px;}
-  nav {display:flex; justify-content:space-around; background:white; padding:10px; box-shadow:0 2px 5px #ccc; flex-wrap:wrap;}
-  nav button {background:green; color:white; border:none; padding:10px 15px; border-radius:5px; cursor:pointer; margin:3px;}
-  .page {display:none; padding:20px;}
-  .active {display:block;}
-  .announcement {background:white; padding:15px; margin:10px 0; border-left:5px solid green; border-radius:5px;}
-  .note {background:white; padding:15px; margin:10px 0; border-radius:5px; display:flex; justify-content:space-between; flex-wrap:wrap;}
-  .btn {background:green; color:white; padding:10px; border:none; border-radius:5px; cursor:pointer; text-decoration:none;}
-  input, textarea {width:100%; padding:8px; margin:5px 0; border:1px solid #ccc; border-radius:5px;}
-  #adminPanel, #adminPanel2 {background:#fff3cd; padding:15px; margin:10px 0; border-radius:5px; display:none;}
-  .login-box {background:white; padding:20px; border-radius:10px; max-width:300px; margin:20px auto; box-shadow:0 2px 10px #ccc;}
+*{margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif}
+body{background:#f5f7fa}
+.header{background:linear-gradient(135deg,#2c5530,#4a7c59); color:white; padding:15px; text-align:center; position:sticky; top:0; z-index:10}
+.logo{width:80px; height:80px; background:white; border-radius:50%; margin:0 auto 10px; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:bold; color:#2c5530}
+.nav{display:flex; justify-content:space-around; background:white; padding:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+.nav button{border:none; background:none; padding:10px; color:#2c5530; font-weight:600; cursor:pointer}
+.container{max-width:800px; margin:20px auto; padding:0 15px}
+.card{background:white; border-radius:10px; padding:15px; margin-bottom:15px; box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.login-box{text-align:center; padding:40px 20px}
+input, textarea{width:100%; padding:12px; margin:8px 0; border:1px solid #ddd; border-radius:8px; font-size:15px}
+.btn{background:#2c5530; color:white; border:none; padding:12px 20px; border-radius:8px; cursor:pointer; font-weight:600; width:100%; margin-top:10px}
+.announcement{border-left:4px solid #4a7c59}
+.post-img{width:100%; border-radius:8px; margin-top:10px}
+.comment-box{margin-top:10px; padding-top:10px; border-top:1px solid #eee}
+.comment{font-size:14px; background:#f0f0f0; padding:8px; border-radius:6px; margin:5px 0}
+.hidden{display:none}
+.admin-panel{background:#e8f5e9; padding:15px; border-radius:8px; margin-bottom:15px}
 </style>
 </head>
 <body>
-
-<header>
+<div class="header">
   <div class="logo">FC</div>
-  <h1>FLORAL COLLEGE OKORO-IDIROKO</h1>
-  <p>Knowledge, Discipline & Excellence</p>
-</header>
-
-<nav>
-  <button onclick="showPage('home')">Home</button>
-  <button onclick="showPage('announce')">Announcements</button>
-  <button onclick="showPage('notes')">Notes</button>
-  <button onclick="showPage('about')">About</button>
-  <button onclick="showPage('login')">Admin Login</button>
-</nav>
-
-<div id="home" class="page active">
-  <h2>Welcome to Floral College</h2>
-  <p>Your gateway to quality education in OKORO-IDIROKO</p>
-  <div id="latestAnnounce"></div>
+  <h1>FLORAL COLLEGE</h1>
+  <p>Okoro-Idiroko, Ogun State</p>
 </div>
 
-<div id="login" class="page">
-  <div class="login-box">
-    <h2>Admin Login</h2>
-    <input id="user" placeholder="Username">
-    <input id="pass" type="password" placeholder="Password">
-    <button class="btn" onclick="login()">Login</button>
-    <p id="loginMsg" style="color:red;"></p>
+<div class="nav">
+  <button onclick="showTab('home')">Home</button>
+  <button onclick="showTab('announce')">Announcements</button>
+  <button onclick="showTab('notes')">Notes</button>
+  <button onclick="showTab('about')">About</button>
+</div>
+
+<div class="container">
+  <!-- HOME -->
+  <div id="home" class="tab">
+    <div class="card login-box">
+      <h2>Admin Login</h2>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <button class="btn" onclick="login()">Login</button>
+      <p id="loginMsg" style="color:red; margin-top:10px"></p>
+    </div>
   </div>
-</div>
 
-<div id="announce" class="page">
-  <h2>School Announcements</h2>
-  <div id="adminPanel">
-    <h3>Admin Post Announcement</h3>
-    <input id="annTitle" placeholder="Announcement Title">
-    <textarea id="annBody" placeholder="Announcement Details"></textarea>
-    <button class="btn" onclick="postAnn()">Post Announcement</button>
+  <!-- ANNOUNCEMENTS -->
+  <div id="announce" class="tab hidden">
+    <div id="adminPanel" class="admin-panel hidden">
+      <h3>Post New Announcement</h3>
+      <input type="text" id="annTitle" placeholder="Title">
+      <textarea id="annText" rows="3" placeholder="Write announcement..."></textarea>
+      <input type="file" id="annImg" accept="image/*">
+      <button class="btn" onclick="postAnn()">Post</button>
+    </div>
+    <div id="annList"></div>
   </div>
-  <div id="annList"></div>
-</div>
 
-<div id="notes" class="page">
-  <h2>Student Notes & Resources</h2>
-  <div id="adminPanel2">
-    <h3>Admin Upload Note</h3>
-    <input id="noteTitle" placeholder="Subject - Topic">
-    <input id="noteFile" type="file" accept=".doc,.docx,.pdf,.wps">
-    <button class="btn" onclick="uploadNote()">Upload Note</button>
+  <!-- NOTES -->
+  <div id="notes" class="tab hidden">
+    <div id="adminPanelNotes" class="admin-panel hidden">
+      <h3>Upload Note</h3>
+      <input type="text" id="noteTitle" placeholder="Note Title">
+      <input type="file" id="noteFile">
+      <button class="btn" onclick="uploadNote()">Upload</button>
+    </div>
+    <div id="noteList"></div>
   </div>
-  <div id="noteList"></div>
-</div>
 
-<div id="about" class="page">
-  <h2>About Floral College</h2>
-  <p><b>Address:</b> OKORO-IDIROKO, Nigeria</p>
-  <p><b>Motto:</b> Knowledge, Discipline & Excellence</p>
-  <p><b>Contact:</b> +234 XXX XXXX</p>
+  <!-- ABOUT -->
+  <div id="about" class="tab hidden">
+    <div class="card">
+      <h2>About FLORAL COLLEGE</h2>
+      <p><b>Address:</b> Okoro-Idiroko, Ogun State, Nigeria</p>
+      <p><b>Email:</b> info@floralcollege.edu.ng</p>
+      <p><b>Phone:</b> +234 800 000 0000</p>
+    </div>
+  </div>
 </div>
 
 <script>
-let announcements = JSON.parse(localStorage.getItem('ann')) || [];
-let notes = JSON.parse(localStorage.getItem('notes')) || [];
 let isAdmin = false;
+let announcements = JSON.parse(localStorage.getItem('anns')) || [];
+let notes = JSON.parse(localStorage.getItem('notes')) || [];
+let comments = JSON.parse(localStorage.getItem('comments')) || {};
 
-// ADMIN LOGIN - DO NOT SHARE
-const ADMIN_USER = "admin";
-const ADMIN_PASS = "Deyon123";
-
-function showPage(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  loadAnn(); loadNotes();
+function showTab(tab){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.add('hidden'));
+  document.getElementById(tab).classList.remove('hidden');
+  if(tab=='announce') loadAnn();
+  if(tab=='notes') loadNotes();
 }
 
 function login(){
-  let u=document.getElementById('user').value;
-  let p=document.getElementById('pass').value;
-  if(u===ADMIN_USER && p===ADMIN_PASS){
-    isAdmin=true;
-    document.getElementById('adminPanel').style.display='block';
-    document.getElementById('adminPanel2').style.display='block';
-    document.getElementById('loginMsg').innerHTML="Login Successful!";
-    document.getElementById('loginMsg').style.color="green";
-    alert("Welcome Admin!");
+  let u = document.getElementById('username').value;
+  let p = document.getElementById('password').value;
+  if(u=='admin' && p=='Deyon123'){
+    isAdmin = true;
+    document.getElementById('adminPanel').classList.remove('hidden');
+    document.getElementById('adminPanelNotes').classList.remove('hidden');
+    document.getElementById('loginMsg').innerText = 'Login Successful!';
   } else {
-    document.getElementById('loginMsg').innerHTML="Wrong Username or Password";
+    document.getElementById('loginMsg').innerText = 'Wrong Username or Password';
   }
 }
 
 function postAnn(){
-  if(!isAdmin) return alert("Login first!");
-  let t=document.getElementById('annTitle').value;
-  let b=document.getElementById('annBody').value;
-  if(t&&b){
-    announcements.unshift({t,b,date:new Date().toLocaleDateString()});
-    localStorage.setItem('ann',JSON.stringify(announcements));
-    document.getElementById('annTitle').value='';
-    document.getElementById('annBody').value='';
-    alert('Announcement Posted!');
-    loadAnn();
+  let title = document.getElementById('annTitle').value;
+  let text = document.getElementById('annText').value;
+  let file = document.getElementById('annImg').files[0];
+  let id = Date.now();
+  
+  if(file){
+    let reader = new FileReader();
+    reader.onload = function(e){
+      saveAnn(title, text, e.target.result, id);
+    }
+    reader.readAsDataURL(file);
+  } else {
+    saveAnn(title, text, '', id);
   }
+}
+
+function saveAnn(title, text, img, id){
+  announcements.unshift({id, title, text, img, date: new Date().toLocaleString()});
+  localStorage.setItem('anns', JSON.stringify(announcements));
+  document.getElementById('annTitle').value='';
+  document.getElementById('annText').value='';
+  loadAnn();
 }
 
 function loadAnn(){
-  let html='';
+  let html = '';
   announcements.forEach(a=>{
-    html+=`<div class="announcement"><h3>${a.t}</h3><p>${a.b}</p><small>${a.date}</small></div>`;
+    html += `<div class="card announcement">
+      <h3>${a.title}</h3>
+      <p>${a.text}</p>
+      ${a.img? `<img src="${a.img}" class="post-img">` : ''}
+      <small>${a.date}</small>
+      <div class="comment-box">
+        <input type="text" id="comment${a.id}" placeholder="Write a reply...">
+        <button class="btn" onclick="addComment(${a.id})">Reply</button>
+        <div id="comments${a.id}">
+          ${(comments[a.id]||[]).map(c=>`<div class="comment">${c}</div>`).join('')}
+        </div>
+      </div>
+    </div>`;
   });
-  document.getElementById('annList').innerHTML=html;
-  document.getElementById('latestAnnounce').innerHTML=html.slice(0,300);
+  document.getElementById('annList').innerHTML = html || '<p>No announcements yet</p>';
+}
+
+function addComment(id){
+  let txt = document.getElementById('comment'+id).value;
+  if(!txt) return;
+  if(!comments[id]) comments[id]=[];
+  comments[id].push(txt);
+  localStorage.setItem('comments', JSON.stringify(comments));
+  document.getElementById('comment'+id).value='';
+  loadAnn();
 }
 
 function uploadNote(){
-  if(!isAdmin) return alert("Login first!");
-  let t=document.getElementById('noteTitle').value;
-  let f=document.getElementById('noteFile').files[0];
-  if(t&&f){
-    let url=URL.createObjectURL(f);
-    notes.unshift({t,url,name:f.name});
-    localStorage.setItem('notes',JSON.stringify(notes));
-    alert('Note Uploaded!');
+  let title = document.getElementById('noteTitle').value;
+  let file = document.getElementById('noteFile').files[0];
+  if(!title ||!file) return alert('Fill all fields');
+  let reader = new FileReader();
+  reader.onload = function(e){
+    notes.unshift({title, file: e.target.result, name: file.name});
+    localStorage.setItem('notes', JSON.stringify(notes));
     loadNotes();
   }
+  reader.readAsDataURL(file);
 }
 
 function loadNotes(){
-  let html='';
+  let html = '';
   notes.forEach(n=>{
-    html+=`<div class="note"><span>${n.t} - ${n.name}</span><a class="btn" href="${n.url}" download="${n.name}">Download</a></div>`;
+    html += `<div class="card">
+      <h3>${n.title}</h3>
+      <a href="${n.file}" download="${n.name}" class="btn" style="text-decoration:none; display:inline-block">Download ${n.name}</a>
+    </div>`;
   });
-  document.getElementById('noteList').innerHTML=html;
+  document.getElementById('noteList').innerHTML = html || '<p>No notes yet</p>';
 }
-loadAnn(); loadNotes();
-</script>
 
+showTab('home');
+</script>
 </body>
 </html>
