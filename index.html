@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FLORAL COLLEGE OKORO-IDIROKO</title>
+<title>FLORAL PRIVATE COLLEGE OKORO-IDIROKO</title>
 <style>
 *{margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif}
 body{background:#f5f7fa}
 .header{background:linear-gradient(135deg,#2c5530,#4a7c59); color:white; padding:15px; text-align:center; position:sticky; top:0; z-index:10}
-.logo{width:80px; height:80px; background:white; border-radius:50%; margin:0 auto 10px; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:bold; color:#2c5530}
+.logo{width:90px; height:90px; border-radius:50%; margin:0 auto 10px; display:block; background:white; padding:8px; object-fit:contain;}
 .nav{display:flex; justify-content:space-around; background:white; padding:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1)}
 .nav button{border:none; background:none; padding:10px; color:#2c5530; font-weight:600; cursor:pointer}
 .container{max-width:800px; margin:20px auto; padding:0 15px}
@@ -26,8 +26,8 @@ input, textarea{width:100%; padding:12px; margin:8px 0; border:1px solid #ddd; b
 </head>
 <body>
 <div class="header">
-  <div class="logo">FC</div>
-  <h1>FLORAL COLLEGE</h1>
+  <img src="logo.png" class="logo" alt="Floral Private College Logo">
+  <h1>FLORAL PRIVATE COLLEGE</h1>
   <p>Okoro-Idiroko, Ogun State</p>
 </div>
 
@@ -39,7 +39,6 @@ input, textarea{width:100%; padding:12px; margin:8px 0; border:1px solid #ddd; b
 </div>
 
 <div class="container">
-  <!-- HOME -->
   <div id="home" class="tab">
     <div class="card login-box">
       <h2>Admin Login</h2>
@@ -50,7 +49,6 @@ input, textarea{width:100%; padding:12px; margin:8px 0; border:1px solid #ddd; b
     </div>
   </div>
 
-  <!-- ANNOUNCEMENTS -->
   <div id="announce" class="tab hidden">
     <div id="adminPanel" class="admin-panel hidden">
       <h3>Post New Announcement</h3>
@@ -62,7 +60,6 @@ input, textarea{width:100%; padding:12px; margin:8px 0; border:1px solid #ddd; b
     <div id="annList"></div>
   </div>
 
-  <!-- NOTES -->
   <div id="notes" class="tab hidden">
     <div id="adminPanelNotes" class="admin-panel hidden">
       <h3>Upload Note</h3>
@@ -73,13 +70,12 @@ input, textarea{width:100%; padding:12px; margin:8px 0; border:1px solid #ddd; b
     <div id="noteList"></div>
   </div>
 
-  <!-- ABOUT -->
   <div id="about" class="tab hidden">
     <div class="card">
-      <h2>About FLORAL COLLEGE</h2>
+      <h2>About FLORAL PRIVATE COLLEGE</h2>
       <p><b>Address:</b> Okoro-Idiroko, Ogun State, Nigeria</p>
-      <p><b>Email:</b> info@floralcollege.edu.ng</p>
-      <p><b>Phone:</b> +234 800 000 0000</p>
+      <p><b>Email:</b> <a href="mailto:floralcollege@gmail.com">floralcollege@gmail.com</a></p>
+      <p><b>Phone:</b> <a href="tel:08129950993">0812 995 0993</a></p>
     </div>
   </div>
 </div>
@@ -115,16 +111,11 @@ function postAnn(){
   let text = document.getElementById('annText').value;
   let file = document.getElementById('annImg').files[0];
   let id = Date.now();
-  
   if(file){
     let reader = new FileReader();
-    reader.onload = function(e){
-      saveAnn(title, text, e.target.result, id);
-    }
+    reader.onload = function(e){ saveAnn(title, text, e.target.result, id); }
     reader.readAsDataURL(file);
-  } else {
-    saveAnn(title, text, '', id);
-  }
+  } else { saveAnn(title, text, '', id); }
 }
 
 function saveAnn(title, text, img, id){
@@ -139,16 +130,13 @@ function loadAnn(){
   let html = '';
   announcements.forEach(a=>{
     html += `<div class="card announcement">
-      <h3>${a.title}</h3>
-      <p>${a.text}</p>
+      <h3>${a.title}</h3><p>${a.text}</p>
       ${a.img? `<img src="${a.img}" class="post-img">` : ''}
       <small>${a.date}</small>
       <div class="comment-box">
         <input type="text" id="comment${a.id}" placeholder="Write a reply...">
         <button class="btn" onclick="addComment(${a.id})">Reply</button>
-        <div id="comments${a.id}">
-          ${(comments[a.id]||[]).map(c=>`<div class="comment">${c}</div>`).join('')}
-        </div>
+        <div id="comments${a.id}">${(comments[a.id]||[]).map(c=>`<div class="comment">${c}</div>`).join('')}</div>
       </div>
     </div>`;
   });
@@ -181,8 +169,7 @@ function uploadNote(){
 function loadNotes(){
   let html = '';
   notes.forEach(n=>{
-    html += `<div class="card">
-      <h3>${n.title}</h3>
+    html += `<div class="card"><h3>${n.title}</h3>
       <a href="${n.file}" download="${n.name}" class="btn" style="text-decoration:none; display:inline-block">Download ${n.name}</a>
     </div>`;
   });
